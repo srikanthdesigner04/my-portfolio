@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srikanth Arumugam | Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #6c5ce7;
+      --primary-dark: #4834d4;
+      --accent: #fd79a8;
+      --bg: #050816;
+      --bg-light: #0b1020;
+      --text-main: #f5f5f5;
+      --text-muted: #b2bec3;
+      --card-bg: #101426;
+      --border-soft: rgba(255,255,255,0.06);
+      --shadow-soft: 0 18px 35px rgba(0,0,0,0.55);
+      --radius-xl: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at 0% 0%, #241d52 0, #050816 40%, #02010f 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to right, rgba(5,8,22,0.92), rgba(5,8,22,0.75));
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Layout */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    section {
+      margin: 3.5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 2.5rem;
+      align-items: center;
+      margin-top: 2.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(11,16,32,0.8);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #00ffb3, #00b894);
+      box-shadow: 0 0 12px rgba(0,255,179,0.7);
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #00cec9, #6c5ce7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-role {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-summary {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(108,92,231,0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(108,92,231,0.6);
+    }
+
+    .btn-ghost {
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: rgba(5,8,22,0.8);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border 0.15s, color 0.15s, transform 0.15s;
+    }
+
+    .btn-ghost span.arrow {
+      font-size: 1rem;
+      transition: transform 0.15s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    .hero-contact {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-contact a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: radial-gradient(circle at 0% 0%, rgba(253, 121, 168, 0.15), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(9, 132, 227, 0.18), transparent 55%),
+                  var(--bg-light);
+      border-radius: 26px;
+      padding: 1.6rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-tag {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.4rem;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-muted);
+    }
+
+    .hero-card-main {
+      margin-top: 1.2rem;
+    }
+
+    .hero-stat-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-stat-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(5,8,22,0.8);
+      color: var(--text-muted);
+    }
+
+    .chip-highlight {
+      background: linear-gradient(135deg, rgba(0,184,148,0.2), rgba(9,132,227,0.2));
+      color: #dfe6e9;
+    }
+
+    .hero-card-footer {
+      margin-top: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card-footer span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #00b894;
+      box-shadow: 0 0 10px rgba(0,184,148,0.8);
+      display: inline-block;
+      margin-right: 0.3rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-muted);
+      background: rgba(9, 11, 25, 0.9);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.6fr);
+      gap: 1.3rem;
+    }
+
+    .project-pill-row {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    ul.bullet-list {
+      margin-left: 1rem;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    ul.bullet-list li + li {
+      margin-top: 0.2rem;
+    }
+
+    /* Education & Certifications */
+    .timeline {
+      border-left: 1px solid rgba(255,255,255,0.12);
+      margin-left: 0.5rem;
+      padding-left: 1.2rem;
+    }
+
+    .timeline-item {
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.18rem;
+      top: 0.2rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(253,121,168,0.9);
+    }
+
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .timeline-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .cert-list {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .cert-list li::before {
+      content: "✔";
+      margin-right: 0.4rem;
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    .cert-list li + li {
+      margin-top: 0.3rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr);
+      gap: 1.4rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(108,92,231,0.18), rgba(9,132,227,0.08));
+      border-radius: var(--radius-xl);
+      padding: 1.2rem 1.4rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .contact-grid small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .contact-link {
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      display: block;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem 0 2rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Scroll To Top */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 30% 0%, #ffeaa7, #fd79a8);
+      box-shadow: 0 14px 26px rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #2d3436;
+      z-index: 999;
+    }
+
+    #scrollTopBtn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        order: -1;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+      .wrapper {
+        padding-inline: 1.1rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span>SA</span>
+        <span style="font-weight:400; font-size:0.9rem;">Front-End Designer</span>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrapper">
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Available for internships & freelance work
+        </div>
+        <h1>Hi, I'm <span>Srikanth&nbsp;Arumugam</span></h1>
+        <p class="hero-role">Creative Front-End Developer & UI/UX Designer</p>
+        <p class="hero-summary">
+          I specialize in converting UI concepts into clean, responsive web pages using HTML and CSS.
+          I enjoy building user-friendly interfaces and crafting pixel-perfect designs using tools like
+          Figma, Framer, and Canva to deliver modern and accessible user experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects">
+            <button class="btn-primary">View My Projects</button>
+          </a>
+          <a href="www.linkedin.com/in/srikanth-a-6349b02a2" target="_blank">
+            <button class="btn-ghost">
+              LinkedIn Profile <span class="arrow">↗</span>
+            </button>
+          </a>
+          <a href="https://github.com/srikantharumugam04" target="_blank">
+            <button class="btn-ghost">
+              GitHub <span class="arrow">↗</span>
+            </button>
+          </a>
+        </div>
+        <p class="hero-contact">
+          📧 Email: <a href="mailto:srisk7150@gmail.com">srisk7150@gmail.com</a> &nbsp; | &nbsp;
+          📞 Phone: <span>8248755899</span>
+        </p>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-tag">Portfolio Snapshot</div>
+        <div class="hero-card-main">
+          <div>
+            <p class="hero-stat-title">Focus</p>
+            <p class="hero-stat-value">Front-End & UI/UX</p>
+            <div class="hero-pill-row">
+              <span class="pill chip-highlight">HTML</span>
+              <span class="pill chip-highlight">CSS</span>
+              <span class="pill">Java</span>
+              <span class="pill">Figma</span>
+              <span class="pill">Framer</span>
+              <span class="pill">Canva</span>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;">
+            <p class="hero-stat-title">Tools I Use</p>
+            <div class="hero-pill-row">
+              <span class="pill">VS Code</span>
+              <span class="pill">IntelliJ IDEA</span>
+              <span class="pill">Prototyping</span>
+              <span class="pill">Wireframing</span>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <div>
+              <span class="dot"></span>
+              Open to: <strong style="font-weight:500;">Front-End / UI Internships</strong>
+            </div>
+            <span style="font-size:0.75rem;">B.Tech IT &middot; CGPA 7.9</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills & Tools</h2>
+      <p class="section-sub">
+        Blending design thinking with front-end development to ship clean, usable interfaces.
+      </p>
+
+      <div class="skills-grid">
+        <div class="card">
+          <h3 class="card-title">Programming</h3>
+          <p class="card-sub">Writing clean, semantic code for web interfaces.</p>
+          <div class="tag-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Java</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">UI/UX Design</h3>
+          <p class="card-sub">Turning ideas into wireframes and interactive prototypes.</p>
+          <div class="tag-row">
+            <span class="tag">Figma</span>
+            <span class="tag">Framer</span>
+            <span class="tag">Canva</span>
+            <span class="tag">Wireframing</span>
+            <span class="tag">Prototyping</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Platforms & Tools</h3>
+          <p class="card-sub">Developer-friendly tools to boost productivity.</p>
+          <div class="tag-row">
+            <span class="tag">VS Code</span>
+            <span class="tag">IntelliJ IDEA</span>
+            <span class="tag">Version Control (Git)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">
+        A quick look at some of my recent UI/UX and web development work.
+      </p>
+
+      <div class="projects-grid">
+        <!-- Foodiee App -->
+        <div class="card">
+          <h3 class="card-title">Foodiee – Food Delivery Mobile App</h3>
+          <p class="project-meta">UI/UX Case Study &nbsp;&middot;&nbsp; Sep 2025 – Present</p>
+          <div class="project-pill-row">
+            <span class="tag">Figma</span>
+            <span class="tag">Framer</span>
+            <span class="tag">Mobile UI</span>
+            <span class="tag">User Flow</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Designed an end-to-end food delivery experience focused on smooth browsing, customization, and ordering.</li>
+            <li>Created an engaging notification permission/onboarding screen to drive user interaction.</li>
+            <li>Used high-quality food imagery with carousel-based browsing for better visual appeal.</li>
+            <li>Included customizable item quantity selectors, size options (S, M, L, Family), and clear cart visualization.</li>
+          </ul>
+        </div>
+
+        <!-- Organic Tea & Coffee -->
+        <div class="card">
+          <h3 class="card-title">Organic Tea & Coffee – Landing Page</h3>
+          <p class="project-meta">Web Development Project &nbsp;&middot;&nbsp; Oct 2025</p>
+          <div class="project-pill-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Responsive Design</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Built a clean landing page with a large hero section and nature-themed background for an organic brand.</li>
+            <li>Developed a fully styled user login module placed alongside the main banner section.</li>
+            <li>Included navigation for Home, About, Service, Design, and Contact pages.</li>
+            <li>Used clean spacing and classic typography to match eco-friendly brand aesthetics.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <p class="section-sub">
+        A strong academic foundation in Information Technology with a design-focused mindset.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <p class="timeline-title">
+            B.Tech – Information Technology &nbsp;|&nbsp; CGPA: 7.9
+          </p>
+          <p class="timeline-sub">
+            Sri Shanmugha College of Engineering and Technology, Sankari, Salem
+          </p>
+          <p class="timeline-meta">Expected Graduation: 2026</p>
+        </div>
+
+        <div class="timeline-item">
+          <p class="timeline-title">HSC – 62%</p>
+          <p class="timeline-sub">
+            Government Higher Secondary School, Koneripatti, Salem
+          </p>
+          <p class="timeline-meta">Year of Completion: 2022</p>
+        </div>
+
+        <div class="timeline-item">
+          <p class="timeline-title">SSLC – 66%</p>
+          <p class="timeline-sub">
+            Government Higher Secondary School, Koneripatti, Salem
+          </p>
+          <p class="timeline-meta">Year of Completion: 2020</p>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <h3 class="section-title" style="font-size:1.2rem;">Certifications</h3>
+        <ul class="cert-list">
+          <li>Java Basic – HackerRank</li>
+          <li>Android Developer Virtual Internship</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">
+        Have an opportunity, internship, or collaboration idea? Let's build something impactful together.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p style="margin-bottom:0.5rem; font-weight:500;">Let’s connect</p>
+          <p>
+            I'm always excited to discuss front-end roles, UI/UX collaborations, or freelance projects related to
+            modern web design and user experience.
+          </p>
+          <p style="margin-top:0.8rem;">
+            <small>Best way to reach me:</small><br />
+            📧 <a class="contact-link" href="mailto:srisk7150@gmail.com">srisk7150@gmail.com</a>
+            📞 <span style="font-size:0.9rem;">8248755899</span>
+          </p>
+        </div>
+
+        <div>
+          <small>Profiles</small><br />
+          <a class="contact-link" href="https://www.linkedin.com/in/srikanth-a-6349b02a2/" target="_blank">
+            🔗 LinkedIn – /in/Srikanth
+          </a>
+          <a class="contact-link" href="https://github.com/srikantharumugam04" target="_blank">
+            💻 GitHub – /Srikanth
+          </a>
+
+          <p style="margin-top:1.5rem; font-size:0.8rem; color:var(--text-muted);">
+            Declaration: All projects showcased here are genuinely created and designed by me.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Srikanth Arumugam · Crafted with HTML &amp; CSS
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn" title="Back to top">↑</button>
+
+  <script>
+    // Dynamic year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll to top logic
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        scrollBtn.style.display = "flex";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    });
+
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
